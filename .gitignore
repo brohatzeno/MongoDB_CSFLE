@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets - NEVER COMMIT
+master-key.txt
+config.json
+
+# Environment
+.env
+.env.local
+.local-mongo/
+
+# OS
+.DS_Store

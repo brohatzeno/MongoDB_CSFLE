@@ -1,0 +1,13 @@
+{
+  "name": "customers",
+  "data_file": "customers.json",
+  "collection": "customers",
+  "encrypted_fields": [
+    {
+      "field": "creditCard",
+      "encryption_type": "deterministic",
+      "key_alt_name": "creditcard_dek"
+    }
+  ],
+  "plaintext_fields": ["name", "email", "_id"]
+}

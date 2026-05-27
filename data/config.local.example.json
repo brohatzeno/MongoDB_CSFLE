@@ -1,0 +1,11 @@
+{
+  "mongodb": {
+    "uri": "mongodb://127.0.0.1:27017/",
+    "database": "secure_app_local"
+  },
+  "encryption": {
+    "kms_provider": "local",
+    "master_key_path": "master-key.txt",
+    "key_vault_namespace": "encryption.__keyVault"
+  }
+}

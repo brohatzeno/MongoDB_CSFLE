@@ -1,0 +1,27 @@
+[
+  {
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "creditCard": "4111-1111-1111-1111"
+  },
+  {
+    "name": "Jane Smith",
+    "email": "jane.smith@company.com",
+    "creditCard": "5500-0000-0000-0004"
+  },
+  {
+    "name": "Bob Wilson",
+    "email": "bob.wilson@tech.io",
+    "creditCard": "3400-0000-0000-009"
+  },
+  {
+    "name": "Alice Brown",
+    "email": "alice.brown@secure.net",
+    "creditCard": "6011-0000-0000-0004"
+  },
+  {
+    "name": "Aryan Karki",
+    "email": "karkiii.aryan@gmail.com",
+    "creditCard": "1101-0110-0010-1001"
+  }
+]

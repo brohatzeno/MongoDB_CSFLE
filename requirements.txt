@@ -1,0 +1,4 @@
+pymongo[encryption]>=4.6.0
+dnspython>=2.4.0
+certifi>=2024.2.2
+pycryptodome>=3.18.0

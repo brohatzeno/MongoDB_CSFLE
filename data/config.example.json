@@ -1,0 +1,11 @@
+{
+  "mongodb": {
+    "uri": "mongodb+srv://user:password@cluster.example.mongodb.net/",
+    "database": "secure_app"
+  },
+  "encryption": {
+    "kms_provider": "local",
+    "master_key_path": "master-key.txt",
+    "key_vault_namespace": "encryption.__keyVault"
+  }
+}
