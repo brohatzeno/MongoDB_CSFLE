@@ -271,7 +271,9 @@ Fields are encrypted using **AES-256-CBC with HMAC-SHA-512**. In plain terms:
 mongoDB(CSFLE POC)/
 │
 ├── data/                          # Configuration & Data Files
-│   ├── config.json                # MongoDB connection settings
+│   ├── config.example.json        # Safe MongoDB connection template
+│   ├── config.local.example.json  # Safe local MongoDB template
+│   ├── config.json                # Local private config (ignored by Git)
 │   ├── customers.json             # Sample customer data
 │   └── customers_schema.json      # Rules for which fields to encrypt
 │
@@ -285,9 +287,9 @@ mongoDB(CSFLE POC)/
 │   └── decrypt_data.py            # Decrypt and display data
 │
 ├── main.py                        # Main program
-├── master-key.txt                 # Master key (96 bytes) — PROTECT THIS
+├── master-key.txt                 # Local private master key — PROTECT THIS
 ├── requirements.txt               # Python libraries needed
-└── .gitignore                     # Excludes master-key.txt from Git
+└── .gitignore                     # Excludes secrets and local artifacts
 ```
 
 ---
@@ -708,8 +710,10 @@ The encrypted data is permanently and irrecoverably lost. MongoDB cannot assist 
 
 | File | Purpose |
 |------|---------|
-| `master-key.txt` | 96-byte master key — **NEVER commit to Git** |
-| `data/config.json` | MongoDB connection + encryption settings |
+| `master-key.txt` | 96-byte local master key — **NEVER commit to Git** |
+| `data/config.json` | Local MongoDB connection + encryption settings — **NEVER commit real credentials** |
+| `data/config.example.json` | Safe Atlas-style config template |
+| `data/config.local.example.json` | Safe local MongoDB config template |
 | `data/customers_schema.json` | Encryption rules for customers collection |
 | `data/customers.json` | Source data for encryption |
 | `src/encryption/dynamic_encryptor.py` | Encryption engine |
@@ -720,7 +724,7 @@ The encrypted data is permanently and irrecoverably lost. MongoDB cannot assist 
 ### Pre-Deployment Checklist (POC)
 
 - [ ] Master key generated and manually backed up
-- [ ] `master-key.txt` added to `.gitignore`
+- [x] `master-key.txt` added to `.gitignore`
 - [ ] Atlas IP allowlist restricted to application server IPs
 - [ ] Schema encryption modes reviewed (deterministic vs random)
 - [ ] Decryption tested against live data

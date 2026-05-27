@@ -17,6 +17,7 @@ cp data/config.example.json data/config.json
 pyenv exec python scripts/generate_master_key.py
 pip install -r requirements.txt
 pyenv exec python main.py
+pyenv exec python scripts/decrypt_data.py
 ```
 
 ## Configuration
@@ -54,6 +55,11 @@ path and run commands with `CSFLE_CONFIG_PATH=/path/to/config.json`.
 ## Usage
 
 ```python
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.getcwd(), "src"))
+
 from encryption.dynamic_encryptor import DynamicEncryptor
 from shared.config import Config
 
@@ -76,6 +82,10 @@ results = encryptor.find_by_field(
     schema
 )
 ```
+
+For script-style usage, run commands from the repository root. For interactive
+Python sessions, either use the `sys.path` setup above or start Python with
+`PYTHONPATH=src`.
 
 ## Commit Safety
 

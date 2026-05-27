@@ -165,7 +165,9 @@ A database administrator with full cluster access, or an attacker who steals a c
 mongoDB(CSFLE POC)/
 │
 ├── data/                          # Configuration & Data
-│   ├── config.json                # MongoDB connection
+│   ├── config.example.json        # Safe MongoDB connection template
+│   ├── config.local.example.json  # Safe local MongoDB template
+│   ├── config.json                # Local private config (ignored by Git)
 │   ├── customers.json             # Sample data
 │   └── customers_schema.json      # Encryption rules
 │
@@ -179,8 +181,8 @@ mongoDB(CSFLE POC)/
 │   └── decrypt_data.py            # Verify decryption
 │
 ├── main.py                        # Main program
-├── master-key.txt                 # Master key (PROTECT THIS)
-└── .gitignore                     # Excludes master-key.txt
+├── master-key.txt                 # Local private master key (ignored by Git)
+└── .gitignore                     # Excludes secrets and local artifacts
 ```
 
 ---
@@ -242,9 +244,9 @@ mongoDB(CSFLE POC)/
 | `DynamicEncryptor` | Encrypts data based on schema | ✅ Implemented |
 | `DynamicDecryptor` | Decrypts data based on schema | ✅ Implemented |
 | Schema files | Define which fields to encrypt | ✅ Implemented |
-| `master-key.txt` | 96-byte master key | ✅ Generated locally |
+| `master-key.txt` | 96-byte local master key | ✅ Generated locally, ignored by Git |
 | Key vault | Stores encrypted DEKs | ✅ Created on first use |
-| `config.json` | MongoDB + encryption settings | ✅ Implemented |
+| `config.json` | MongoDB + encryption settings | ✅ Local private file, ignored by Git |
 
 ---
 
@@ -526,7 +528,7 @@ pyenv exec python scripts/decrypt_data.py customers_schema.json
 ## 14. Pre-Deployment Checklist
 
 - [ ] Master key generated and backed up
-- [ ] `master-key.txt` in `.gitignore`
+- [x] `master-key.txt` in `.gitignore`
 - [ ] Atlas IP allowlist restricted
 - [ ] Schema encryption modes reviewed
 - [ ] Decryption tested against live data
